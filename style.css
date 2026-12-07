@@ -1,0 +1,53 @@
+:root {
+  --sb-background: #07090C;
+  --sb-panel: #191F27;
+  --sb-surface: #222A34;
+  --sb-accent: #F6BF58;
+}
+body {
+  margin: 0;
+  overflow: hidden;
+  height: 100vh;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(to top,
+    color-mix(in srgb, var(--sb-accent) 32%, transparent),
+    color-mix(in srgb, var(--sb-accent) 10%, transparent) 13vh, transparent 32vh),
+    var(--sb-background);
+}
+#orb {
+  position: relative;
+  animation: sb-bubble-morph 16s ease-in-out infinite;
+  width: min(62.17vmin, 880px);
+  aspect-ratio: 1;
+  height: min(62.17vmin, 880px);
+  --sb-bubble-unit: min(.1087vmin, 1.538px);
+  border-radius: 57% 43% 37% 63% / 65% 40% 60% 35%;
+  transform: rotate(-7deg) skew(0deg,0deg) scale(1.03,.97);
+  background:
+    radial-gradient(ellipse 36% 32% at 72% 20%, var(--sb-accent),
+      color-mix(in srgb, var(--sb-accent) 62%, transparent) 24%, transparent 82%),
+    radial-gradient(at 32% 24%, var(--sb-surface), var(--sb-panel) 48%, var(--sb-background) 82%);
+  box-shadow:
+    inset calc(-20 * var(--sb-bubble-unit)) calc(29 * var(--sb-bubble-unit)) calc(44 * var(--sb-bubble-unit)) var(--sb-accent),
+    inset calc(26 * var(--sb-bubble-unit)) calc(-43 * var(--sb-bubble-unit)) calc(76 * var(--sb-bubble-unit)) #000b,
+    0 calc(24 * var(--sb-bubble-unit)) calc(135 * var(--sb-bubble-unit)) color-mix(in srgb, var(--sb-accent) 11%, transparent);
+}
+/* Keep the shaded shape cached. Only deform its transform. */
+@keyframes sb-bubble-morph {
+  0%, 100% { transform: rotate(-7deg) skew(0deg,0deg) scale(1.03,.97); }
+  25% { transform: translate(2.45%,-2.8%) rotate(9deg) skew(-7deg,2deg) scale(.94,1.06); }
+  50% { transform: translate(-1.4%,1.57%) rotate(15deg) skew(5deg,-3deg) scale(1.09,.92); }
+  75% { transform: translate(-2.62%,-.87%) rotate(-14deg) skew(6deg,3deg) scale(.95,1.06); }
+}
+
+#orb::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background: radial-gradient(ellipse 36% 32% at 72% 20%, var(--sb-accent), transparent 82%);
+  opacity: var(--light, 0);
+  mix-blend-mode: screen;
+}

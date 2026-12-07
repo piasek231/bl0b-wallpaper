@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>bl0b</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <filter id="wave" x="-50%" y="-50%" width="200%" height="200%" color-interpolation-filters="sRGB">
+      <feFlood flood-color="#808080" result="neutral"/>
+      <feImage id="ring0" width="1" height="1"/>
+      <feComponentTransfer result="layer0"><feFuncA id="fade0" type="linear" slope="0"/></feComponentTransfer>
+      <feImage id="ring1" width="1" height="1"/>
+      <feComponentTransfer result="layer1"><feFuncA id="fade1" type="linear" slope="0"/></feComponentTransfer>
+      <feImage id="ring2" width="1" height="1"/>
+      <feComponentTransfer result="layer2"><feFuncA id="fade2" type="linear" slope="0"/></feComponentTransfer>
+      <feMerge result="field">
+        <feMergeNode in="neutral"/>
+        <feMergeNode in="layer0"/>
+        <feMergeNode in="layer1"/>
+        <feMergeNode in="layer2"/>
+      </feMerge>
+      <feDisplacementMap id="warp" in="SourceGraphic" in2="field" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+  </svg>
+  <div id="orb"></div>
+  <script src="wallpaper.js"></script>
+</body>
+</html>

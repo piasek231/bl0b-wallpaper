@@ -21,7 +21,7 @@ Możesz też pobrać ZIP z GitHuba i rozpakować go tak, aby plik `project.json`
 1. Zapisz dotychczasowy kolor Windows, jeśli chcesz móc do niego wrócić. Wallpaper Engine ostrzega, że poprzedni kolor trzeba przywrócić ręcznie.
 2. W Wallpaper Engine otwórz **Ustawienia → Ogólne → Dostosuj kolor interfejsu systemu Windows** i wybierz **Kolor akcentu**. To ustawienie globalne może też działać z innymi tapetami.
 3. W Millennium pozostaw domyślny kolor systemowy. W **Themes → bl0b → Configure → General** włącz **Use Windows accent**.
-4. Od tej chwili używaj pola **Kolor akcentu** w bl0b. Domyślne złoto to `#F6BF58`. Jeśli Windows już zmienił akcent, a Steam wciąż pokazuje stary, przeładuj interfejs Steam. Motyw odczytuje kolor dostarczony przez Millennium.
+4. Od tej chwili używaj pola **Kolor akcentu** w bl0b. Domyślny fiolet to `#8858E1`. Jeśli Windows już zmienił akcent, a Steam wciąż pokazuje stary, przeładuj interfejs Steam. Motyw odczytuje kolor dostarczony przez Millennium.
 
 ## Ruch
 

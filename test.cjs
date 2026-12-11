@@ -7,7 +7,7 @@ assert.ok(!properties.sensitivity.condition);
 for (const language of ['pl-pl','en-us'])
   for (const {text} of Object.values(properties)) assert.ok(localization[language][text]);
 const {flow, spectrum, motion, step, impulse, color} = require('./motion.js');
-assert.equal(color('0.964706 0.749020 0.345098'), 'rgb(246,191,88)');
+assert.equal(color(properties.schemecolor.value), 'rgb(136,88,225)');
 assert.equal(color('0 0.5 1'), 'rgb(0,128,255)');
 assert.match(fs.readFileSync(__dirname+'/style.css','utf8'), /min\(74vmin, 960px, 61vw\)/);
 for(let i=0;i<100;i++){

@@ -1,13 +1,15 @@
 {
   "title": "bl0b",
-  "description": "A soft, elastic companion to the bl0b Steam theme. Move your mouse over the bubble or enable Audio recording. To sync your accent, enable Adjust Windows color in Wallpaper Engine settings.",
+  "description": "A graphite liquid form with violet reflections, animated to match the bl0b Steam theme. Move your cursor across its surface to send a ripple through it. Enable Audio recording to make the shape pulse with the bass. Customize the accent color, ripple strength and audio sensitivity in Wallpaper Engine.",
+  "contentrating": "Everyone",
+  "tags": ["Abstract"],
   "type": "web",
   "file": "index.html",
   "preview": "preview.png",
   "general": {
     "supportsaudioprocessing": true,
     "properties": {
-      "schemecolor": {"order": 0, "text": "user_accent", "type": "color", "value": "0.964706 0.749020 0.345098"},
+      "schemecolor": {"order": 0, "text": "user_accent", "type": "color", "value": "0.533333 0.345098 0.882353"},
       "cursor": {"order": 1, "text": "user_cursor", "type": "bool", "value": true},
       "strength": {"order": 2, "text": "user_strength", "type": "slider", "min": 0, "max": 100, "value": 50, "editable": true, "condition": "cursor.value"},
       "sensitivity": {"order": 4, "text": "user_sensitivity", "type": "slider", "min": 0, "max": 100, "value": 50, "editable": true}

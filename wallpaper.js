@@ -1,7 +1,7 @@
 'use strict';
 (() => {
   let canvas=document.getElementById('orb');
-  let renderer, texture, accent='#F6BF58', dirty=true;
+  let renderer, texture, accent='#8858E1', dirty=true;
   const state=motion();
   const hit=document.createElement('canvas').getContext('2d');
   const outline=new Path2D(contour);

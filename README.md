@@ -1,35 +1,39 @@
 # bl0b
 
-Interaktywna tapeta Web dla Wallpaper Engine. Przesuń kursor po bryle, żeby wywołać sprężystą falę. W ustawieniach możesz zmienić kolor, włączyć reakcję na muzykę i dostosować siłę obu efektów.
+### Enjoying the wallpaper? You can buy me a coffee
 
-![Podgląd tapety bl0b](preview.png)
+<a href="https://buymeacoffee.com/piasek"><img src="docs/buy-me-a-coffee.png" alt="Buy me a coffee" width="180"></a>
 
-## Instalacja i aktualizacje
+bl0b is an interactive wallpaper for Wallpaper Engine. Move your cursor across the violet edge to send a ripple through the surface, or play music and watch the shape pulse with the bass.
 
-W folderze `wallpaper_engine\projects\myprojects` otwórz terminal i wykonaj polecenie
+![A graphite blob with violet reflections against a dark background](preview.png)
+
+## Installation and updates
+
+Open a terminal in `wallpaper_engine\projects\myprojects` and clone the repository.
 
 ```powershell
 git clone https://github.com/piasek231/bl0b-wallpaper.git bl0b
 ```
 
-Otwórz projekt **bl0b** w edytorze Wallpaper Engine. Aby pobrać aktualizacje, uruchom w folderze `myprojects\bl0b` polecenie `git pull --ff-only`, a następnie ponownie załaduj tapetę.
+Open **bl0b** in the Wallpaper Engine editor. To update it later, run `git pull --ff-only` from `myprojects\bl0b` and reload the wallpaper.
 
-Możesz też pobrać ZIP z GitHuba i rozpakować go tak, aby plik `project.json` znajdował się bezpośrednio w `myprojects\bl0b`. Zwykła przeglądarka wyświetli animację i falę. Obsługę dźwięku systemowego i panel właściwości zapewnia Wallpaper Engine.
+You can also download the ZIP from GitHub and extract it so that `project.json` sits directly inside `myprojects\bl0b`. Open `index.html` in a browser to preview the animation and cursor ripples. Wallpaper Engine provides the settings panel and system audio input.
 
-## Jeden akcent dla tapety, Windows i Steam
+## Sync the accent with Windows and Steam
 
-1. Zapisz dotychczasowy kolor Windows, jeśli chcesz móc do niego wrócić. Wallpaper Engine ostrzega, że poprzedni kolor trzeba przywrócić ręcznie.
-2. W Wallpaper Engine otwórz **Ustawienia → Ogólne → Dostosuj kolor interfejsu systemu Windows** i wybierz **Kolor akcentu**. To ustawienie globalne może też działać z innymi tapetami.
-3. W Millennium pozostaw domyślny kolor systemowy. W **Themes → bl0b → Configure → General** włącz **Use Windows accent**.
-4. Od tej chwili używaj pola **Kolor akcentu** w bl0b. Domyślny fiolet to `#8858E1`. Jeśli Windows już zmienił akcent, a Steam wciąż pokazuje stary, przeładuj interfejs Steam. Motyw odczytuje kolor dostarczony przez Millennium.
+1. Make a note of your current Windows accent if you want to restore it later. Wallpaper Engine leaves that step to you.
+2. In Wallpaper Engine, go to **Settings → General → Adjust Windows color** and select **Accent color**. This is a global setting and can also apply to other wallpapers.
+3. In Millennium, keep the default system accent. Under **Themes → bl0b → Configure → General**, turn on **Use Windows accent**.
+4. Choose **Accent color** in the wallpaper settings. The default violet is `#8858E1`. If Windows picks up the new color but Steam still shows the previous one, reload the Steam interface so the theme can read the accent from Millennium.
 
-## Ruch
+## Motion and audio
 
-- **Fala kursora** jest domyślnie włączona. Przeciągnij wskaźnik przez jasną krawędź bez klikania. **Siła fali** steruje ugięciem i sprężystym odbiciem.
-- **Nagrywanie audio** to wbudowany przełącznik Wallpaper Engine. Włącz go osobno na każdym monitorze. Bas rozszerza bryłę, a średnie tony rozjaśniają refleks. **Czułość dźwięku** reguluje oba efekty. Przy 0 reakcja zanika. Tapeta korzysta z pasm głośności przekazanych przez Wallpaper Engine. Nie zapisuje dźwięku.
-- Przy braku reakcji sprawdź domyślne urządzenie odtwarzania i reguły pauzy Wallpaper Engine. Zmaksymalizowane aplikacje mogą zatrzymywać animację.
-- Pełen cykl trwa 16 sekund. Animacja respektuje limit klatek Wallpaper Engine. Przy 15 FPS kolejne klatki dzieli około 67 ms, przy 60 FPS około 17 ms.
+- **Cursor ripples** are on by default. Move your cursor across the bright edge to create a wave. **Ripple strength** controls how far the surface bends and springs back.
+- **Audio recording** lets the wallpaper respond to music. Enable it for each display that uses the wallpaper independently. Bass expands the shape, and midrange frequencies brighten the reflection. **Audio sensitivity** adjusts both effects. Set it to zero for the base animation. The wallpaper uses volume levels supplied by Wallpaper Engine and does not store audio.
+- If the wallpaper stays still during playback, check your default playback device and Wallpaper Engine’s pause rules. A maximized application can pause the animation.
+- The base animation loops every 16 seconds and follows Wallpaper Engine’s frame limit. At 15 FPS, frames are about 67 ms apart. At 60 FPS, they are about 17 ms apart.
 
-## Testy i źródła
+## Tests and credits
 
-Uruchom `node test.cjs` w katalogu projektu. Testy nie wymagają dodatkowych pakietów. Plik `vortex.js` zawiera grafikę PNG zakodowaną jako data URL, dzięki czemu lokalny plik HTML może przetwarzać ją bez serwera. Kontur, tekstura i funkcja ruchu pochodzą z [motywu bl0b](https://github.com/piasek231/bl0b/tree/6d8d71aba1683d1385f2be1eb8ced0ea34b8f49d).
+Run `node test.cjs` from the project directory. The tests use Node.js built-in modules. The PNG texture is embedded in `vortex.js` as a data URL so the browser can render it directly from disk. The outline, texture, and motion come from the [bl0b Steam theme](https://github.com/piasek231/bl0b/tree/6d8d71aba1683d1385f2be1eb8ced0ea34b8f49d).
